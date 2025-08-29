@@ -32,8 +32,8 @@ const initialState: CounterState = {
   ],
 };
 
-export const counterSlice = createSlice({
-  name: "counter",
+export const todoSlice = createSlice({
+  name: "todo",
   initialState,
   reducers: {
     add: (state, action: PayloadAction<ITodoItem>) => {
@@ -65,6 +65,6 @@ export const counterSlice = createSlice({
   },
 });
 
-export const { add, remove, edit, complete, clearCompleted } = counterSlice.actions;
+export const { add, remove, edit, complete, clearCompleted } = todoSlice.actions;
 
-export default counterSlice.reducer;
+export default todoSlice.reducer;
