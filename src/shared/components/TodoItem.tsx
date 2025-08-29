@@ -1,8 +1,5 @@
-import { Pencil, Square, SquareCheck, Star, Trash } from "lucide-react";
-import { useDispatch } from "react-redux";
+import { Pencil, Square, SquareCheck,  Trash } from "lucide-react";
 import { categories } from "../lib/constants";
-import clsx from "clsx";
-import { todo } from "node:test";
 import { truncateText } from "../lib/textUtils";
 
 interface TodoItemProps {

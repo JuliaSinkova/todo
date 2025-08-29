@@ -2,12 +2,11 @@ import { useForm, SubmitHandler } from "react-hook-form";
 import { useEffect, useState } from "react";
 import { add, edit, ITodoItem } from "../redux/slices/todos";
 import { nanoid } from "@reduxjs/toolkit";
-import { Pencil, ShoppingCart, X } from "lucide-react";
+import { Pencil, X } from "lucide-react";
 import { getCurrentDateTime } from "../lib/dateUtils";
 import { categories } from "../lib/constants";
 import clsx from "clsx";
 import { useAppDispatch } from "../hooks/redux";
-
 
 interface TodoModalProps {
   onClose: () => void;
@@ -44,18 +43,18 @@ export default function TodoModal({ onClose, todo }: TodoModalProps) {
     }
   }, [todo, setValue]);
   const onSubmit: SubmitHandler<Inputs> = (data) => {
-   const newTodo: ITodoItem = {
-    ...data,
-    id: todo ? todo.id : nanoid(),
-    complete: todo ? todo.complete : false,
-    category: activeCategory,
-  };
+    const newTodo: ITodoItem = {
+      ...data,
+      id: todo ? todo.id : nanoid(),
+      complete: todo ? todo.complete : false,
+      category: activeCategory,
+    };
 
-  if (todo) {
-    dispatch(edit(newTodo));
-  } else {
-    dispatch(add(newTodo));
-  }
+    if (todo) {
+      dispatch(edit(newTodo));
+    } else {
+      dispatch(add(newTodo));
+    }
     onClose();
   };
 

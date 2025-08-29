@@ -4,7 +4,6 @@ import {
   remove,
   ITodoItem,
   clearCompleted,
-  edit,
 } from "@/shared/redux/slices/todos";
 import TodoItem from "./TodoItem";
 import TodoModal from "./TodoModal";
@@ -59,7 +58,8 @@ export default function Todos() {
             isComplete={todo.complete}
             onRemove={() => dispatch(remove(todo))}
             onEdit={() => {
-              setEditingTodo(todo), setIsModalOpen(true);
+              setEditingTodo(todo);
+              setIsModalOpen(true);
             }}
             key={todo.id}
             title={todo.title}
