@@ -9,11 +9,11 @@ export interface ITodoItem {
   category: number;
 }
 
-export interface CounterState {
+export interface TodoState {
   items: ITodoItem[];
 }
 
-const initialState: CounterState = {
+const initialState: TodoState = {
   items: [
     {
       id: "1",
@@ -53,11 +53,9 @@ export const todoSlice = createSlice({
       }
     },
     complete: (state, action: PayloadAction<ITodoItem>) => {
-      const { id, complete } = action.payload;
+      const { id} = action.payload;
       const existingTodo = state.items.find((item) => item.id === id);
-      if (existingTodo) {
-        existingTodo.complete = !complete;
-      }
+     if (existingTodo) existingTodo.complete = !existingTodo.complete;
     },
     clearCompleted: (state) => {
       state.items = state.items.filter((item) => !item.complete);
